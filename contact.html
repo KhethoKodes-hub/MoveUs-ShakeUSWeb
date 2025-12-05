@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Move Us & Shake Us | Construction Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff5722;
+            --primary-dark: #e64a19;
+            --secondary: #1a237e;
+            --dark: #0a0a0a;
+            --light: #f5f5f5;
+            --glass-light: rgba(255, 255, 255, 0.15);
+            --glass-dark: rgba(0, 0, 0, 0.2);
+            --gradient-primary: linear-gradient(135deg, rgba(255,87,34,0.9), rgba(244,67,54,0.85));
+            --gradient-dark: linear-gradient(135deg, rgba(26,26,26,0.9), rgba(44,44,44,0.85));
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .contact-hero {
+            height: 50vh;
+            background: var(--gradient-primary), 
+                        url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1), transparent);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .contact-hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            max-width: 900px;
+            padding: 3rem;
+            background: var(--glass-light);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .contact-hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .white-title {
+            color: white;
+        }
+
+        .white-title::after {
+            background: white;
+        }
+
+        /* Contact Information Section */
+        .contact-info {
+            background: var(--light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,87,34,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,87,34,0.15);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .info-card p {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .info-card .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            background: var(--gradient-dark), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+            color: white;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-light);
+            backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(255,87,34,0.2);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            grid-column: span 2;
+            padding: 18px 45px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255,87,34,0.3);
+            justify-self: center;
+        }
+
+        .submit-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,87,34,0.4);
+        }
+
+        /* Location Map Section */
+        .location-section {
+            background: var(--light);
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .location-info {
+            padding: 2rem;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-details {
+            margin-bottom: 2rem;
+        }
+
+        .location-details p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .location-details i {
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Business Hours Section */
+        .business-hours {
+            background: var(--gradient-primary), 
+                        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+            color: white;
+        }
+
+        .hours-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-light);
+            backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .hours-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hours-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .hours-card i {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .hours-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hours-card p {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            padding: 2rem;
+            background: rgba(46, 204, 113, 0.9);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .contact-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .submit-btn {
+                grid-column: span 1;
+            }
+            
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .info-card, .form-container, .hours-container {
+                padding: 2rem;
+            }
+            
+            .submit-btn {
+                padding: 15px 35px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero {
+                height: 40vh;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 70px 5%;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html" class="logo">
+            <i class="fas fa-hard-hat"></i>
+            MOVE US & SHAKE US
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <h1>Contact Us</h1>
+            <p>Get in Touch for Your Construction Needs</p>
+            <p>We're Here to Build Your Vision</p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="section contact-info">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Our Location</h3>
+                <p><span class="highlight">Address:</span></p>
+                <p>Stand 1303, Thuli Madonsela</p>
+                <p>Kuruman, 8460</p>
+                <p>Northern Cape, South Africa</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Contact Numbers</h3>
+                <p><span class="highlight">Primary:</span> 082 229 4419</p>
+                <p><span class="highlight">Secondary:</span> 083 620 2300</p>
+                <p><span class="highlight">Emergency:</span> 081 775 6175</p>
+                <p>Available 24/7 for urgent inquiries</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email & Registration</h3>
+                <p><span class="highlight">Email:</span> kulcjoure.n525@gmail.com</p>
+                <p><span class="highlight">Registration:</span> 2020/523838/07</p>
+                <p><span class="highlight">Tax Reference:</span> 9112533253</p>
+                <p><span class="highlight">B-BBEE:</span> Level 1</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-certificate"></i>
+                <h3>Certifications</h3>
+                <p><span class="highlight">CIDB Grading:</span></p>
+                <p>1CE | 1SK | 1SO | 1GB</p>
+                <p><span class="highlight">B-BBEE Status:</span></p>
+                <p>Level 1 | 100% Black Woman Owned</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="section contact-form-section">
+        <h2 class="section-title white-title">Send Us a Message</h2>
+        <div class="form-container">
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">Service Required</label>
+                    <select id="service" class="form-control">
+                        <option value="">Select a service</option>
+                        <option value="general">General Construction</option>
+                        <option value="civil">Civil Engineering</option>
+                        <option value="water">Water Services</option>
+                        <option value="road">Road Works & Maintenance</option>
+                        <option value="environmental">Environmental Services</option>
+                        <option value="supply">Supply Services</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" class="form-control" placeholder="Enter message subject" required>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="message">Message *</label>
+                    <textarea id="message" class="form-control" placeholder="Describe your project or inquiry in detail..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+                <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h3>Message Sent Successfully!</h3>
+                <p>Thank you for contacting Move Us & Shake Us. We will get back to you within 24 hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map -->
+    <section class="section location-section">
+        <h2 class="section-title">Find Us</h2>
+        <div class="location-container">
+            <div class="location-info">
+                <h3>Our Office Location</h3>
+                <div class="location-details">
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Stand 1303, Thuli Madonsela, Kuruman, 8460</p>
+                    <p><i class="fas fa-phone"></i> <strong>Phone:</strong> 082 229 4419 | 083 620 2300</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> kulcjoure.n525@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> <strong>Business Hours:</strong> Mon-Fri: 8:00 AM - 5:00 PM</p>
+                    <p><i class="fas fa-user-tie"></i> <strong>Director:</strong> Katlego Dituku</p>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Service Areas</h3>
+                <p>We provide construction services throughout South Africa, with a strong presence in:</p>
+                <ul style="margin-top: 1rem; padding-left: 2rem;">
+                    <li>Northern Cape Province</li>
+                    <li>Gauteng Province</li>
+                    <li>North West Province</li>
+                    <li>Free State Province</li>
+                    <li>National Projects</li>
+                </ul>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Kuruman Location</h3>
+                    <p>Stand 1303, Thuli Madonsela</p>
+                    <p>Northern Cape, South Africa</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;"><i class="fas fa-info-circle"></i> Map integration available upon request</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Hours -->
+    <section class="section business-hours">
+        <h2 class="section-title white-title">Business Hours</h2>
+        <div class="hours-container">
+            <div class="hours-grid">
+                <div class="hours-card">
+                    <i class="fas fa-calendar-day"></i>
+                    <h4>Weekdays</h4>
+                    <p>Monday - Friday</p>
+                    <p>8:00 AM - 5:00 PM</p>
+                </div>
+                
+                <div class="hours-card">
+                    <i class="fas fa-calendar-weekend"></i>
+                    <h4>Weekends</h4>
+                    <p>Saturday</p>
+                    <p>9:00 AM - 1:00 PM</p>
+                    <p style="margin-top: 0.5rem; font-size: 1rem;">Sunday: By Appointment</p>
+                </div>
+                
+                <div class="hours-card">
+                    <i class="fas fa-hard-hat"></i>
+                    <h4>Emergency Services</h4>
+                    <p>24/7 Available</p>
+                    <p>Urgent Construction Needs</p>
+                </div>
+                
+                <div class="hours-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Consultation Hours</h4>
+                    <p>By Appointment</p>
+                    <p>Project Discussions</p>
+                    <p>Site Visits</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p><i class="fas fa-exclamation-circle"></i> For after-hours emergencies, please call: <strong>081 775 6175</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Move Us & Shake Us (Pty) Ltd. All Rights Reserved.</p>
+            <p>Registration: 2020/523838/07 | BBBEE Level 1 | 100% Black Woman Owned</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>Stand 1303, Thuli Madonsela, Kuruman, 8460</p>
+            <p>Tel: 082 229 4419 | 083 620 2300 | Email: kulcjoure.n525@gmail.com</p>
+            <p>CIDB Grading: 1CE | 1SK | 1SO | 1GB</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Add active class to current page link
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            
+            // In a real implementation, you would send this data to a server
+            // For this example, we'll just show a success message
+            
+            // Hide the form
+            document.getElementById('contactForm').style.display = 'none';
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Reset form after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                document.getElementById('contactForm').style.display = 'grid';
+                document.getElementById('contactForm').reset();
+            }, 5000);
+            
+            // Log the form data (for debugging)
+            console.log('Contact Form Submitted:');
+            console.log('Name:', name);
+            console.log('Email:', email);
+            console.log('Subject:', subject);
+        });
+
+        // WhatsApp Integration
+        function openWhatsApp() {
+            const phone = '27822294419'; // South Africa format
+            const message = 'Hello Move Us & Shake Us, I would like to inquire about your construction services.';
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Add WhatsApp button functionality if needed
+        document.addEventListener('DOMContentLoaded', function() {
+            const whatsappBtn = document.querySelector('.fa-whatsapp').parentElement;
+            whatsappBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openWhatsApp();
+            });
+        });
+    </script>
+</body>
+</html>
