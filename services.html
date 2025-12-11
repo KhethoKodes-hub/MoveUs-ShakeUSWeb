@@ -5,110 +5,192 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Services - Move Us & Shake Us | Construction & Infrastructure</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #FF5A1F;
+            --primary-dark: #E0481C;
+            --primary-light: #FF8C4D;
+            --secondary: #1A365D;
+            --accent: #2D3748;
+            --light: #F7FAFC;
+            --dark: #1A202C;
+            --gray-light: #E2E8F0;
+            --gray: #718096;
+            --success: #38A169;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.2);
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 30px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --section-padding: 5rem 5%;
+            --container-width: 1400px;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary: #ff5722;
-            --primary-dark: #e64a19;
-            --secondary: #1a237e;
-            --dark: #0a0a0a;
-            --light: #f5f5f5;
-            --glass-light: rgba(255, 255, 255, 0.15);
-            --glass-dark: rgba(0, 0, 0, 0.2);
-            --gradient-primary: linear-gradient(135deg, rgba(255,87,34,0.9), rgba(244,67,54,0.85));
-            --gradient-dark: linear-gradient(135deg, rgba(26,26,26,0.9), rgba(44,44,44,0.85));
-            --gradient-blue: linear-gradient(135deg, rgba(26,35,126,0.85), rgba(40,53,147,0.8));
-            --gradient-green: linear-gradient(135deg, rgba(46,125,50,0.85), rgba(76,175,80,0.8));
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #333;
+            font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            overflow-x: hidden;
+            color: var(--dark);
             background-color: var(--light);
+            overflow-x: hidden;
         }
 
-        /* Navigation */
-        .nav {
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+        }
+
+        /* Modern Navigation */
+        .navbar {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            padding: 1.2rem 5%;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 5%;
+            box-shadow: var(--shadow-md);
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            max-width: var(--container-width);
+            margin: 0 auto;
         }
 
         .logo {
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--primary);
-            letter-spacing: 1px;
             display: flex;
             align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--secondary);
             text-decoration: none;
         }
 
-        .logo i {
-            margin-right: 10px;
+        .logo-icon {
+            color: var(--primary);
             font-size: 2rem;
         }
 
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
         }
 
-        .nav-links a {
-            color: #333;
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: var(--dark);
             text-decoration: none;
             font-weight: 600;
-            transition: color 0.3s;
+            font-size: 1rem;
             position: relative;
-            font-size: 1.1rem;
+            padding: 0.5rem 0;
+            transition: var(--transition);
         }
 
-        .nav-links a::after {
+        .nav-link::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
-            height: 3px;
+            height: 2px;
             background: var(--primary);
-            transition: width 0.3s;
+            transition: var(--transition);
         }
 
-        .nav-links a:hover::after {
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
             width: 100%;
         }
 
-        .mobile-menu-btn {
-            display: none;
-            font-size: 1.8rem;
+        .nav-link.active {
             color: var(--primary);
-            cursor: pointer;
         }
 
-        /* Hero Section */
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* Modern Hero */
         .services-hero {
-            height: 60vh;
-            background: var(--gradient-primary), 
-                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+            min-height: 60vh;
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.9)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
             display: flex;
             align-items: center;
-            justify-content: center;
             position: relative;
             overflow: hidden;
             margin-top: 70px;
@@ -121,261 +203,387 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1), transparent);
-            animation: pulse 8s ease-in-out infinite;
+            background: radial-gradient(circle at 30% 50%, rgba(255,90,31,0.1) 0%, transparent 70%);
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.6; }
-        }
-
-        .services-hero-content {
-            text-align: center;
+        .hero-content {
+            max-width: 800px;
             color: white;
-            z-index: 2;
-            max-width: 900px;
-            padding: 3rem;
-            background: var(--glass-light);
-            backdrop-filter: blur(15px);
-            border-radius: 25px;
+            position: relative;
+            z-index: 1;
+            padding: 3rem 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         }
 
-        .services-hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
         }
 
-        .services-hero p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
         }
 
         /* Section Styling */
-        .section {
-            padding: 100px 5%;
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: inline-block;
         }
 
         .section-title {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 3rem;
-            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
             position: relative;
+            display: inline-block;
         }
 
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -15px;
+            bottom: -10px;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
+            width: 60px;
             height: 4px;
-            background: var(--gradient-primary);
+            background: var(--primary);
             border-radius: 2px;
         }
 
         .white-title {
             color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
         }
 
         .white-title::after {
             background: white;
         }
 
-        /* Services Overview */
-        .services-overview {
-            background: var(--light);
+        /* Service Categories */
+        .service-categories {
+            background: white;
         }
 
-        .overview-grid {
+        .categories-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2.5rem;
-            max-width: 1200px;
-            margin: 0 auto;
+            margin-top: 3rem;
         }
 
-        .overview-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border: 1px solid rgba(255,87,34,0.1);
+        .category-card {
+            background: var(--light);
+            padding: 3rem 2.5rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            transition: var(--transition-slow);
+            border: 2px solid transparent;
             position: relative;
             overflow: hidden;
-            text-align: center;
         }
 
-        .overview-card::before {
+        .category-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 5px;
-            background: var(--gradient-primary);
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
         }
 
-        .overview-card:hover {
+        .category-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(255,87,34,0.15);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+            background: white;
         }
 
-        .overview-card i {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
+        .category-card:hover::before {
+            transform: scaleX(1);
         }
 
-        .overview-card h3 {
-            font-size: 1.8rem;
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .category-card h3 {
+            font-size: 1.75rem;
+            color: var(--secondary);
             margin-bottom: 1rem;
-            color: var(--primary);
         }
 
-        /* Construction Services */
-        .construction-services {
-            background: var(--gradient-blue), 
-                        url('https://images.unsplash.com/photo-1503387769-00a112127ca0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80') center/cover fixed;
+        .category-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Detailed Services */
+        .detailed-services {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
             color: white;
-        }
-
-        .service-category {
-            max-width: 1200px;
-            margin: 0 auto 5rem;
-        }
-
-        .service-category:last-child {
-            margin-bottom: 0;
-        }
-
-        .category-title {
-            font-size: 2.2rem;
-            color: white;
-            margin-bottom: 2.5rem;
-            text-align: center;
             position: relative;
-            padding-bottom: 15px;
+            overflow: hidden;
         }
 
-        .category-title::after {
+        .detailed-services::before {
             content: '';
             position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
             bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: var(--primary);
+            background: url('https://images.unsplash.com/photo-1503387769-00a112127ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2073&q=80') center/cover;
+            opacity: 0.1;
         }
 
-        .services-grid {
+        .service-accordion {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .accordion-header {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: rgba(255, 90, 31, 0.2);
+        }
+
+        .accordion-header h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin: 0;
+        }
+
+        .accordion-icon {
+            color: var(--primary);
+            font-size: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 2rem;
+            max-height: 1000px;
+        }
+
+        .service-features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
-        .service-item {
-            background: var(--glass-light);
-            backdrop-filter: blur(15px);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
+        .feature-list {
+            list-style: none;
         }
 
-        .service-item:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateY(-5px);
-            border-color: var(--primary);
-        }
-
-        .service-item h4 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: white;
+        .feature-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
+            color: rgba(255, 255, 255, 0.9);
         }
 
-        .service-item h4 i {
-            margin-right: 10px;
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list i {
             color: var(--primary);
-        }
-
-        .service-item ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-
-        .service-item li {
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            display: flex;
-            align-items: center;
-        }
-
-        .service-item li i {
-            margin-right: 10px;
-            color: var(--primary);
-            font-size: 0.9rem;
-        }
-
-        /* Civil Engineering */
-        .civil-engineering {
-            background: var(--gradient-dark), 
-                        url('https://images.unsplash.com/photo-1548019857-9d0b0c1f2b3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
-            color: white;
+            margin-right: 1rem;
+            font-size: 1rem;
         }
 
         /* Specialized Services */
         .specialized-services {
-            background: var(--gradient-green), 
-                        url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
-            color: white;
+            background: white;
+        }
+
+        .specialized-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .specialized-card {
+            background: var(--light);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-slow);
+            border: 1px solid var(--gray-light);
+        }
+
+        .specialized-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+
+        .specialized-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .specialized-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+        }
+
+        .specialized-content {
+            padding: 2.5rem;
+        }
+
+        .specialized-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .service-highlights {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .service-highlights li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-light);
+            color: var(--gray);
+        }
+
+        .service-highlights li:last-child {
+            border-bottom: none;
+        }
+
+        .service-highlights i {
+            color: var(--primary);
+            margin-right: 0.75rem;
         }
 
         /* Project Gallery */
         .project-gallery {
-            background: var(--light);
+            background: linear-gradient(135deg, #F7FAFC 0%, #EDF2F7 100%);
         }
 
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
+            margin-top: 3rem;
         }
 
         .gallery-item {
-            border-radius: 15px;
+            border-radius: var(--border-radius-lg);
             overflow: hidden;
             position: relative;
             height: 250px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            transition: all 0.4s ease;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-slow);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 100%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
         }
 
         .gallery-item:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(255,87,34,0.2);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
         }
 
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: var(--transition-slow);
         }
 
         .gallery-item:hover img {
@@ -387,337 +595,518 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            color: white;
-            padding: 1.5rem;
+            padding: 2rem;
+            z-index: 2;
             transform: translateY(100%);
-            transition: transform 0.3s ease;
+            transition: var(--transition);
+            color: white;
         }
 
         .gallery-item:hover .gallery-overlay {
             transform: translateY(0);
         }
 
-        /* Contact CTA */
-        .contact-cta {
-            background: var(--gradient-primary), 
-                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+        .gallery-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        /* Process Section */
+        .process {
+            background: white;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+            counter-reset: step;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 2rem;
+            border: 2px solid var(--primary);
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             text-align: center;
+            padding: 6rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+            opacity: 0.1;
         }
 
         .cta-content {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
-            background: var(--glass-light);
-            backdrop-filter: blur(15px);
-            padding: 4rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
         }
 
-        .cta-content h2 {
-            font-size: 2.5rem;
+        .cta-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 1.25rem 3rem;
+            border-radius: var(--border-radius-sm);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.125rem;
+            transition: var(--transition-slow);
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 5rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
             margin-bottom: 1.5rem;
             color: white;
         }
 
-        .cta-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
+        .footer-links {
+            list-style: none;
         }
 
-        .cta-button {
-            display: inline-block;
-            padding: 18px 45px;
-            background: white;
-            color: var(--primary);
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
             text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
-            border-radius: 50px;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            border: none;
-            cursor: pointer;
+            transition: var(--transition);
         }
 
-        .cta-button:hover {
-            background: var(--primary-dark);
-            color: white;
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-            padding: 3rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .social-icons a {
-            color: white;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-icons a:hover {
+        .footer-links a:hover {
             color: var(--primary);
-            transform: translateY(-5px);
+            padding-left: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.875rem;
         }
 
         /* Mobile Responsiveness */
         @media (max-width: 992px) {
-            .services-hero h1 {
-                font-size: 3rem;
+            :root {
+                --section-padding: 4rem 5%;
             }
             
-            .section-title {
-                font-size: 2.5rem;
-            }
-            
-            .nav-links {
+            .nav-menu {
                 gap: 1.5rem;
             }
             
-            .services-grid {
-                grid-template-columns: 1fr;
+            .specialized-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             }
         }
 
         @media (max-width: 768px) {
-            .nav-links {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
                 position: fixed;
-                top: 70px;
+                top: 80px;
                 left: 0;
                 width: 100%;
-                background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(10px);
+                background: white;
                 flex-direction: column;
-                align-items: center;
-                padding: 2rem 0;
-                gap: 1.5rem;
+                padding: 2rem;
+                box-shadow: var(--shadow-lg);
                 transform: translateY(-100%);
                 opacity: 0;
                 visibility: hidden;
-                transition: all 0.3s ease;
-                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transition: var(--transition);
+                z-index: 999;
             }
             
-            .nav-links.active {
+            .nav-menu.active {
                 transform: translateY(0);
                 opacity: 1;
                 visibility: visible;
             }
             
-            .mobile-menu-btn {
+            .nav-menu li {
+                width: 100%;
+            }
+            
+            .nav-link {
                 display: block;
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--gray-light);
             }
             
-            .services-hero h1 {
-                font-size: 2.5rem;
+            .nav-link::after {
+                display: none;
             }
             
-            .services-hero p {
-                font-size: 1.2rem;
+            .services-hero {
+                text-align: center;
             }
             
-            .section-title {
-                font-size: 2rem;
+            .categories-grid,
+            .specialized-grid,
+            .gallery-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
             }
             
-            .cta-button {
-                padding: 15px 35px;
+            .service-features {
+                grid-template-columns: 1fr;
             }
             
-            .overview-card, .service-item {
-                padding: 2rem;
-            }
-            
-            .cta-content {
-                padding: 3rem 2rem;
+            .gallery-item {
+                height: 200px;
             }
         }
 
         @media (max-width: 576px) {
-            .services-hero {
-                height: 50vh;
+            :root {
+                --section-padding: 3rem 5%;
             }
             
-            .services-hero h1 {
-                font-size: 2rem;
+            .hero-title {
+                font-size: 2.5rem;
             }
             
-            .services-hero p {
-                font-size: 1rem;
-            }
-            
-            .section {
-                padding: 70px 5%;
+            .hero-subtitle {
+                font-size: 1.125rem;
             }
             
             .section-title {
-                font-size: 1.8rem;
+                font-size: 2rem;
             }
             
-            .gallery-grid {
-                grid-template-columns: 1fr;
+            .category-card,
+            .specialized-content,
+            .accordion-content {
+                padding: 2rem;
+            }
+            
+            .accordion-header {
+                padding: 1.25rem;
+            }
+            
+            .btn {
+                padding: 1rem 2rem;
+                width: 100%;
+                text-align: center;
             }
         }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="nav">
-        <a href="index.html" class="logo">
-            <i class="fas fa-hard-hat"></i>
-            MOVE US & SHAKE US
-        </a>
-        <div class="mobile-menu-btn" id="mobileMenuBtn">
-            <i class="fas fa-bars"></i>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hard-hat logo-icon"></i>
+                <span class="logo-text">MOVE US & SHAKE US</span>
+            </a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link active">Services</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="contact.html" class="nav-link nav-cta">Get Quote</a></li>
+            </ul>
         </div>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html" class="active">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
     </nav>
 
     <!-- Hero Section -->
     <section class="services-hero">
-        <div class="services-hero-content">
-            <h1>Our Services</h1>
-            <p>Comprehensive Construction & Infrastructure Solutions</p>
-            <p>Building Excellence Across South Africa</p>
-        </div>
-    </section>
-
-    <!-- Services Overview -->
-    <section class="section services-overview">
-        <h2 class="section-title">What We Offer</h2>
-        <div class="overview-grid">
-            <div class="overview-card">
-                <i class="fas fa-building"></i>
-                <h3>General Construction</h3>
-                <p>Complete building solutions from concept to completion for residential, commercial, and industrial projects.</p>
-            </div>
-            
-            <div class="overview-card">
-                <i class="fas fa-road"></i>
-                <h3>Civil Engineering</h3>
-                <p>Expert infrastructure development including roads, bridges, water systems, and public works.</p>
-            </div>
-            
-            <div class="overview-card">
-                <i class="fas fa-tint"></i>
-                <h3>Water Services</h3>
-                <p>Purified water solutions including bottling, refill stations, and water infrastructure construction.</p>
-            </div>
-            
-            <div class="overview-card">
-                <i class="fas fa-wind"></i>
-                <h3>Specialized Services</h3>
-                <p>Dust suppression, invasive species clearing, and comprehensive maintenance solutions.</p>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge animate">100% BBBEE OWNED & CONTROLLED</span>
+                <h1 class="hero-title animate delay-1">Comprehensive Construction Solutions</h1>
+                <p class="hero-subtitle animate delay-2">From groundbreaking to completion, we deliver excellence across every sector of construction and infrastructure development.</p>
             </div>
         </div>
     </section>
 
-    <!-- Construction Services -->
-    <section class="section construction-services">
-        <h2 class="section-title white-title">Construction Services</h2>
-        
-        <div class="service-category">
-            <h3 class="category-title">General Building</h3>
-            <div class="services-grid">
-                <div class="service-item">
-                    <h4><i class="fas fa-home"></i> New Construction</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Residential buildings</li>
-                        <li><i class="fas fa-check"></i> Commercial complexes</li>
-                        <li><i class="fas fa-check"></i> Industrial facilities</li>
-                        <li><i class="fas fa-check"></i> Educational institutions</li>
-                        <li><i class="fas fa-check"></i> Healthcare facilities</li>
-                    </ul>
+    <!-- Service Categories -->
+    <section class="section service-categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle animate">WHAT WE OFFER</span>
+                <h2 class="section-title animate delay-1">Our Core Services</h2>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card animate">
+                    <div class="category-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>General Construction</h3>
+                    <p>Complete building solutions from concept to completion for residential, commercial, and industrial projects with uncompromising quality standards.</p>
                 </div>
                 
-                <div class="service-item">
-                    <h4><i class="fas fa-tools"></i> Renovations & Extensions</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Building renovations</li>
-                        <li><i class="fas fa-check"></i> Structural extensions</li>
-                        <li><i class="fas fa-check"></i> Interior remodeling</li>
-                        <li><i class="fas fa-check"></i> Facade upgrades</li>
-                        <li><i class="fas fa-check"></i> Heritage restoration</li>
-                    </ul>
+                <div class="category-card animate delay-1">
+                    <div class="category-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Civil Engineering</h3>
+                    <p>Expert infrastructure development including roads, bridges, water systems, and public works with precision engineering and innovative solutions.</p>
                 </div>
                 
-                <div class="service-item">
-                    <h4><i class="fas fa-cogs"></i> Construction Management</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Project planning</li>
-                        <li><i class="fas fa-check"></i> Budget management</li>
-                        <li><i class="fas fa-check"></i> Quality control</li>
-                        <li><i class="fas fa-check"></i> Timeline supervision</li>
-                        <li><i class="fas fa-check"></i> Contractor coordination</li>
-                    </ul>
+                <div class="category-card animate delay-2">
+                    <div class="category-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Water Services</h3>
+                    <p>Purified water solutions including bottling, refill stations, and water infrastructure construction for sustainable water management.</p>
+                </div>
+                
+                <div class="category-card animate delay-3">
+                    <div class="category-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Specialized Services</h3>
+                    <p>Dust suppression, environmental management, and comprehensive maintenance solutions tailored to industrial and commercial needs.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Civil Engineering -->
-    <section class="section civil-engineering">
-        <h2 class="section-title white-title">Civil Engineering & Infrastructure</h2>
-        
-        <div class="service-category">
-            <div class="services-grid">
-                <div class="service-item">
-                    <h4><i class="fas fa-road"></i> Road Works</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Road rehabilitation projects</li>
-                        <li><i class="fas fa-check"></i> Road re-gravelling</li>
-                        <li><i class="fas fa-check"></i> Dust suppression systems</li>
-                        <li><i class="fas fa-check"></i> Pothole maintenance</li>
-                        <li><i class="fas fa-check"></i> Road sign installation</li>
-                        <li><i class="fas fa-check"></i> Road marking maintenance</li>
-                    </ul>
+    <!-- Detailed Services -->
+    <section class="section detailed-services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle animate">COMPREHENSIVE SOLUTIONS</span>
+                <h2 class="section-title white-title animate delay-1">Detailed Services Breakdown</h2>
+            </div>
+            
+            <div class="service-accordion">
+                <div class="accordion-item animate">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>General Building Construction</h3>
+                        <span class="accordion-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="service-features">
+                            <div>
+                                <h4 class="mb-2">New Construction</h4>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check-circle"></i> Residential building construction</li>
+                                    <li><i class="fas fa-check-circle"></i> Commercial office complexes</li>
+                                    <li><i class="fas fa-check-circle"></i> Industrial manufacturing facilities</li>
+                                    <li><i class="fas fa-check-circle"></i> Educational institutions</li>
+                                    <li><i class="fas fa-check-circle"></i> Healthcare and medical facilities</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="mb-2">Renovations & Maintenance</h4>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check-circle"></i> Building renovations and upgrades</li>
+                                    <li><i class="fas fa-check-circle"></i> Structural extensions and additions</li>
+                                    <li><i class="fas fa-check-circle"></i> Interior remodeling and fit-outs</li>
+                                    <li><i class="fas fa-check-circle"></i> Facade restoration and upgrades</li>
+                                    <li><i class="fas fa-check-circle"></i> Building maintenance programs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="service-item">
-                    <h4><i class="fas fa-water"></i> Water & Sanitation</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Water pipeline construction</li>
-                        <li><i class="fas fa-check"></i> Sanitation systems</li>
-                        <li><i class="fas fa-check"></i> Storm water reservoirs</li>
-                        <li><i class="fas fa-check"></i> Culvert construction</li>
-                        <li><i class="fas fa-check"></i> Drainage systems</li>
-                    </ul>
-                </div>
-                
-                <div class="service-item">
-                    <h4><i class="fas fa-industry"></i> Industrial Services</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Concrete pre-casting</li>
-                        <li><i class="fas fa-check"></i> Structural steel work</li>
-                        <li><i class="fas fa-check"></i> Plant hire services</li>
-                        <li><i class="fas fa-check"></i> Scaffolding solutions</li>
-                        <li><i class="fas fa-check"></i> Construction site clearance</li>
-                    </ul>
+                <div class="accordion-item animate delay-1">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3>Civil Engineering & Infrastructure</h3>
+                        <span class="accordion-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="service-features">
+                            <div>
+                                <h4 class="mb-2">Road Works & Transportation</h4>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check-circle"></i> Road rehabilitation and reconstruction</li>
+                                    <li><i class="fas fa-check-circle"></i> Road re-gravelling and stabilization</li>
+                                    <li><i class="fas fa-check-circle"></i> Advanced dust suppression systems</li>
+                                    <li><i class="fas fa-check-circle"></i> Pothole repair and maintenance</li>
+                                    <li><i class="fas fa-check-circle"></i> Traffic sign and marking installation</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="mb-2">Water & Sanitation</h4>
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check-circle"></i> Water pipeline construction</li>
+                                    <li><i class="fas fa-check-circle"></i> Sanitation system installation</li>
+                                    <li><i class="fas fa-check-circle"></i> Storm water management</li>
+                                    <li><i class="fas fa-check-circle"></i> Culvert and drainage construction</li>
+                                    <li><i class="fas fa-check-circle"></i> Water treatment facilities</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -725,52 +1114,53 @@
 
     <!-- Specialized Services -->
     <section class="section specialized-services">
-        <h2 class="section-title white-title">Specialized Services</h2>
-        
-        <div class="service-category">
-            <div class="services-grid">
-                <div class="service-item">
-                    <h4><i class="fas fa-tint"></i> Purified Water Services</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Water refill stations</li>
-                        <li><i class="fas fa-check"></i> Bottled water supply</li>
-                        <li><i class="fas fa-check"></i> Ice cube production</li>
-                        <li><i class="fas fa-check"></i> Juice supply (various flavors)</li>
-                        <li><i class="fas fa-check"></i> Carbonated drinks</li>
-                    </ul>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle animate">SPECIALIZED EXPERTISE</span>
+                <h2 class="section-title animate delay-1">Unique Service Offerings</h2>
+            </div>
+            
+            <div class="specialized-grid">
+                <div class="specialized-card animate">
+                    <div class="specialized-image" style="background-image: url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="specialized-content">
+                        <h3 class="specialized-title">Purified Water Services</h3>
+                        <p>Comprehensive water solutions including purification, bottling, and distribution services for residential, commercial, and industrial clients.</p>
+                        <ul class="service-highlights">
+                            <li><i class="fas fa-check"></i> Water refill station setup</li>
+                            <li><i class="fas fa-check"></i> Bottled water supply chain</li>
+                            <li><i class="fas fa-check"></i> Ice cube production and supply</li>
+                            <li><i class="fas fa-check"></i> Juice and beverage distribution</li>
+                        </ul>
+                    </div>
                 </div>
                 
-                <div class="service-item">
-                    <h4><i class="fas fa-leaf"></i> Environmental Services</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Invasive species clearing</li>
-                        <li><i class="fas fa-check"></i> Alien plant removal</li>
-                        <li><i class="fas fa-check"></i> Grass cutting services</li>
-                        <li><i class="fas fa-check"></i> Tree felling and removal</li>
-                        <li><i class="fas fa-check"></i> Biodiversity conservation</li>
-                    </ul>
+                <div class="specialized-card animate delay-1">
+                    <div class="specialized-image" style="background-image: url('https://images.unsplash.com/photo-1548019857-9d0b0c1f2b3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="specialized-content">
+                        <h3 class="specialized-title">Environmental Management</h3>
+                        <p>Specialized environmental services focused on sustainability, conservation, and regulatory compliance for industrial and commercial sectors.</p>
+                        <ul class="service-highlights">
+                            <li><i class="fas fa-check"></i> Invasive species clearing</li>
+                            <li><i class="fas fa-check"></i> Alien plant removal programs</li>
+                            <li><i class="fas fa-check"></i> Professional grass cutting</li>
+                            <li><i class="fas fa-check"></i> Tree felling and land clearing</li>
+                        </ul>
+                    </div>
                 </div>
                 
-                <div class="service-item">
-                    <h4><i class="fas fa-wind"></i> Dust Suppression</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Tipping areas</li>
-                        <li><i class="fas fa-check"></i> Conveyor transfer points</li>
-                        <li><i class="fas fa-check"></i> Stockpile management</li>
-                        <li><i class="fas fa-check"></i> Mining operations</li>
-                        <li><i class="fas fa-check"></i> Crushing and screening plants</li>
-                    </ul>
-                </div>
-                
-                <div class="service-item">
-                    <h4><i class="fas fa-shopping-cart"></i> Supply Services</h4>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Personal Protective Equipment</li>
-                        <li><i class="fas fa-check"></i> Stationery and office supplies</li>
-                        <li><i class="fas fa-check"></i> School nutrition food supplies</li>
-                        <li><i class="fas fa-check"></i> Cleaning detergents</li>
-                        <li><i class="fas fa-check"></i> Construction materials</li>
-                    </ul>
+                <div class="specialized-card animate delay-2">
+                    <div class="specialized-image" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="specialized-content">
+                        <h3 class="specialized-title">Supply & Equipment Services</h3>
+                        <p>Complete supply chain solutions including equipment rental, PPE supply, and construction materials procurement for projects of all sizes.</p>
+                        <ul class="service-highlights">
+                            <li><i class="fas fa-check"></i> PPE equipment supply</li>
+                            <li><i class="fas fa-check"></i> Stationery and office supplies</li>
+                            <li><i class="fas fa-check"></i> School nutrition programs</li>
+                            <li><i class="fas fa-check"></i> Construction materials sourcing</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -778,97 +1168,243 @@
 
     <!-- Project Gallery -->
     <section class="section project-gallery">
-        <h2 class="section-title">Our Project Portfolio</h2>
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1548019857-9d0b0c1f2b3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Road Construction">
-                <div class="gallery-overlay">
-                    <h4>Road Rehabilitation</h4>
-                    <p>DB0466 Bicycle Route</p>
-                </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle animate">OUR WORK</span>
+                <h2 class="section-title animate delay-1">Project Portfolio</h2>
             </div>
             
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1503387769-00a112127ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Building Construction">
-                <div class="gallery-overlay">
-                    <h4>Commercial Building</h4>
-                    <p>New Construction Project</p>
+            <div class="gallery-grid">
+                <div class="gallery-item animate">
+                    <img src="https://images.unsplash.com/photo-1548019857-9d0b0c1f2b3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Road Construction">
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Road Rehabilitation</h4>
+                        <p>DB0466 Bicycle Route Project</p>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="gallery-item">
-                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Water Infrastructure">
-                <div class="gallery-overlay">
-                    <h4>Water Systems</h4>
-                    <p>Sanitation Infrastructure</p>
+                
+                <div class="gallery-item animate delay-1">
+                    <img src="https://images.unsplash.com/photo-1503387769-00a112127ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Building Construction">
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Commercial Complex</h4>
+                        <p>New Office Building Construction</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item animate delay-2">
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Water Infrastructure">
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Water Systems</h4>
+                        <p>Municipal Sanitation Infrastructure</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact CTA -->
-    <section class="section contact-cta">
-        <div class="cta-content">
-            <h2>Ready to Start Your Project?</h2>
-            <p>Contact us today for a free consultation and quote. Our team of experts is ready to discuss your construction needs and provide customized solutions that meet your requirements and budget.</p>
-            <a href="contact.html" class="cta-button">Get a Free Quote</a>
+    <!-- Our Process -->
+    <section class="section process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle animate">HOW WE WORK</span>
+                <h2 class="section-title animate delay-1">Our Service Process</h2>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step animate">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="step-title">Consultation</h3>
+                    <p>We begin with a detailed consultation to understand your project requirements, budget, and timeline.</p>
+                </div>
+                
+                <div class="process-step animate delay-1">
+                    <div class="step-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3 class="step-title">Planning</h3>
+                    <p>Our team develops comprehensive plans, including timelines, budgets, and resource allocation.</p>
+                </div>
+                
+                <div class="process-step animate delay-2">
+                    <div class="step-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3 class="step-title">Execution</h3>
+                    <p>With precision and expertise, we execute the project while maintaining quality and safety standards.</p>
+                </div>
+                
+                <div class="process-step animate delay-3">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3 class="step-title">Delivery</h3>
+                    <p>We deliver the completed project on time, within budget, and to your complete satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title animate">Ready to Start Your Project?</h2>
+                <p class="cta-text animate delay-1">Contact us today for a free consultation and quote. Our team of experts is ready to discuss your construction needs and provide customized solutions that meet your requirements and budget.</p>
+                <a href="contact.html" class="btn animate delay-2">Get a Free Quote</a>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2024 Move Us & Shake Us (Pty) Ltd. All Rights Reserved.</p>
-            <p>Registration: 2020/523838/07 | BBBEE Level 1 | 100% Black Woman Owned</p>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">MOVE US & SHAKE US</div>
+                    <p class="mb-2">Building infrastructure that shapes tomorrow through excellence, innovation, and sustainable development.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#gallery">Project Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#construction">General Construction</a></li>
+                        <li><a href="#civil">Civil Engineering</a></li>
+                        <li><a href="#roads">Road Construction</a></li>
+                        <li><a href="#specialized">Specialized Services</a></li>
+                        <li><a href="#water">Water Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Stand 1303, Thuli Madonsela, Kuruman, 8460</li>
+                        <li><i class="fas fa-phone"></i> 082 229 4419</li>
+                        <li><i class="fas fa-mobile-alt"></i> 083 620 2300</li>
+                        <li><i class="fas fa-envelope"></i> kulcjoure.n525@gmail.com</li>
+                        <li><i class="fas fa-certificate"></i> CIDB: 1CE | 1SK | 1SO | 1GB</li>
+                    </ul>
+                </div>
             </div>
-            <p>Stand 1303, Thuli Madonsela, Kuruman, 8460 | 082 229 4419 | 083 620 2300</p>
-            <p>CIDB Grading: 1CE | 1SK | 1SO | 1GB</p>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Move Us & Shake Us (Pty) Ltd. All Rights Reserved. Registration Number: 2020/523838/07 | B-BBEE Level 1 | 100% Black Woman Owned</p>
+            </div>
         </div>
     </footer>
 
     <script>
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
         
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') 
                 ? '<i class="fas fa-times"></i>' 
                 : '<i class="fas fa-bars"></i>';
         });
         
         // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
+        document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
             });
         });
         
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
-            const nav = document.querySelector('.nav');
+            const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
+                navbar.classList.add('scrolled');
             } else {
-                nav.classList.remove('scrolled');
+                navbar.classList.remove('scrolled');
             }
         });
-
+        
         // Add active class to current page link
         document.addEventListener('DOMContentLoaded', function() {
             const currentPage = window.location.pathname.split('/').pop();
-            const navLinks = document.querySelectorAll('.nav-links a');
+            const navLinks = document.querySelectorAll('.nav-link');
             
             navLinks.forEach(link => {
                 if (link.getAttribute('href') === currentPage) {
                     link.classList.add('active');
+                }
+            });
+        });
+        
+        // Accordion functionality
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all accordion items
+            document.querySelectorAll('.accordion-item').forEach(accordionItem => {
+                accordionItem.classList.remove('active');
+                accordionItem.querySelector('.accordion-icon').innerHTML = '<i class="fas fa-plus"></i>';
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+                header.querySelector('.accordion-icon').innerHTML = '<i class="fas fa-minus"></i>';
+            }
+        }
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all elements with animate class
+        document.querySelectorAll('.animate').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
                 }
             });
         });
